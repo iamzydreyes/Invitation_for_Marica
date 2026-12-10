@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kent's 18th Birthday Invitation — For Marica</title>
+  <title>Kent's 18th Birthday Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -143,7 +143,7 @@
     .stage1-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 600;
-      font-size: clamp(1.55rem, 6vw, 1.95rem);
+      font-size: clamp(1.38rem, 5.2vw, 1.85rem);
       line-height: 1.28;
       letter-spacing: 0.05em;
       color: var(--burgundy-main);
@@ -414,9 +414,9 @@
        6. STAGE 3: BURGUNDY ARCH INVITATION CARD & LOOPING BOWLING ANIMATION
        ========================================================================== */
     #stage-3 {
-      padding: 16px 16px 52px;
+      padding: 14px 26px 52px;
       background-color: var(--burgundy-card);
-      justify-content: center;
+      justify-content: flex-end;
       transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
                   visibility 1.05s;
@@ -436,15 +436,18 @@
       background-position: 0 0, 9px 13px, 21px 5px;
     }
 
-    /* White Arch Frame (Open-top curved arch, clean rectangular corners at bottom) */
+    /* Sharp 90-degree Rectangular White U-Frame (Open top, collinear with curved text) */
     .arch-frame {
       position: relative;
       width: 100%;
-      height: 100%;
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      height: calc(100% - 178px);
+      margin-top: 178px;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-right: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.9);
       border-top: none;
-      border-radius: 999px 999px 8px 8px;
-      padding: 10px 18px 18px;
+      border-radius: 0;
+      padding: 6px 18px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -452,35 +455,36 @@
       z-index: 3;
       color: var(--white);
       text-align: center;
-      box-shadow: inset 0 -18px 28px rgba(25, 3, 7, 0.28);
+      overflow: visible;
     }
 
-    /* Arched SVG Curved Header Text */
+    /* Unified 1:1 Proportional Semicircle Text Arch Locked to U-Frame Borders */
     .arch-header-svg {
-      width: 100%;
-      max-width: 334px;
-      height: 108px;
-      margin-top: 2px;
+      position: absolute;
+      left: -1.5px;
+      top: -185px;
+      width: calc(100% + 3px);
+      height: auto;
+      display: block;
       overflow: visible;
-      flex-shrink: 0;
+      pointer-events: none;
     }
 
     .arch-curved-text {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10.4px;
-      font-weight: 500;
-      letter-spacing: 0.145em;
+      font-size: 9.6px;
+      font-weight: 700;
       fill: var(--white);
       text-transform: uppercase;
     }
 
-    /* Continuous Looping Hand-Drawn Bowling Strike Illustration */
+    /* Continuous Looping Hand-Drawn White Outline Bowling Strike Illustration */
     .bowling-stage-box {
       position: relative;
-      width: 215px;
-      height: 98px;
-      margin-top: -26px;
-      margin-bottom: 2px;
+      width: 224px;
+      height: 104px;
+      margin-top: -118px;
+      margin-bottom: 4px;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -521,7 +525,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex: 1;
       justify-content: space-evenly;
     }
@@ -545,46 +549,65 @@
 
     .invite-subhead {
       font-size: 0.74rem;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.48;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    .invite-name-kent {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(3.3rem, 13vw, 4.1rem);
-      font-weight: 600;
-      line-height: 0.9;
-      color: var(--white);
-      margin: 2px 0;
-      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.24);
+    /* Luminous Shimmering Handwritten Calligraphic "Kent" Signature */
+    .kent-signature-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -4px 0;
+    }
+
+    .kent-signature-wrap::before {
+      content: '';
+      position: absolute;
+      width: 195px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 246, 214, 0.34) 0%, rgba(212, 175, 55, 0.14) 52%, transparent 76%);
+      filter: blur(8px);
+      pointer-events: none;
+      animation: kentHaloBreathe 3.2s ease-in-out infinite;
+    }
+
+    .kent-signature-svg {
+      position: relative;
+      width: 215px;
+      height: 76px;
+      overflow: visible;
+      filter: drop-shadow(0 0 10px rgba(255, 243, 200, 0.52));
+      animation: kentGlowPulse 3.2s ease-in-out infinite;
     }
 
     .invite-turning {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
     .dotted-divider {
       width: 82%;
       border: none;
-      border-top: 2px dotted rgba(255, 255, 255, 0.78);
+      border-top: 2px dotted rgba(255, 255, 255, 0.82);
       margin: 2px 0;
     }
 
     .invite-details {
-      font-size: 0.73rem;
-      font-weight: 500;
+      font-size: 0.75rem;
+      font-weight: 600;
       line-height: 1.54;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
       padding: 5px 10px;
-      border-radius: 8px;
+      border-radius: 6px;
       transition: background 0.25s ease, transform 0.2s ease;
     }
 
@@ -598,30 +621,27 @@
     }
 
     .invite-tagline {
-      font-size: 0.65rem;
-      font-weight: 400;
-      line-height: 1.52;
-      letter-spacing: 0.11em;
+      font-size: 0.62rem;
+      font-weight: 600;
+      line-height: 1.54;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      max-width: 94%;
-      opacity: 0.95;
+      max-width: 96%;
+      opacity: 0.96;
     }
 
     .invite-rsvp {
       font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
       cursor: pointer;
-      transition: background 0.25s ease, transform 0.2s ease;
+      transition: opacity 0.25s ease, transform 0.2s ease;
     }
 
     .invite-rsvp:hover {
-      background: rgba(255, 255, 255, 0.18);
+      opacity: 0.85;
       transform: scale(1.03);
     }
 
@@ -633,7 +653,7 @@
       bottom: 12px;
       left: 0;
       right: 0;
-      padding: 0 18px;
+      padding: 0 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -783,6 +803,16 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    @keyframes kentHaloBreathe {
+      0%, 100% { opacity: 0.55; transform: scale(0.96); }
+      50%      { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes kentGlowPulse {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 245, 210, 0.45)); }
+      50%      { filter: drop-shadow(0 0 16px rgba(255, 248, 225, 0.88)) drop-shadow(0 0 26px rgba(212, 175, 55, 0.55)); }
+    }
+
     @keyframes particleBurst {
       0%   { transform: translate(0, 0) scale(1); opacity: 1; }
       100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
@@ -867,9 +897,8 @@
          ======================================================================== -->
     <section class="stage active" id="stage-1" aria-label="Closed Envelope Invitation">
       <header class="stage1-header">
-        <h1 class="stage1-title">
-          Marica, you’re invited to<br>
-          my party!
+        <h1 class="stage1-title" id="guestGreeting">
+          Marica, you’re invited to my party!
         </h1>
       </header>
 
@@ -1094,26 +1123,26 @@
       <div class="burgundy-grain"></div>
 
       <div class="arch-frame">
-        <!-- Arched Curved Header Text -->
-        <svg class="arch-header-svg" viewBox="0 0 340 130">
+        <!-- Uniform 1:1 Semicircle Text Arch Locked Dead-Center Over Left & Right Vertical Borders -->
+        <svg class="arch-header-svg" viewBox="0 0 360 185">
           <defs>
-            <path id="topArchCurve" d="M 22,126 A 148,118 0 0,1 318,126" fill="none" />
+            <path id="topArchCurve" d="M 0.75,177 A 179.25,170 0 0,1 359.25,177" fill="none" />
           </defs>
-          <text class="arch-curved-text">
-            <textPath href="#topArchCurve" startOffset="50%" text-anchor="middle">
-              Cheers to eighteen years, countless memories, and the best that’s yet to come
+          <text class="arch-curved-text" dominant-baseline="central">
+            <textPath href="#topArchCurve" startOffset="50%" text-anchor="middle" textLength="532" lengthAdjust="spacing">
+              CHEERS TO EIGHTEEN YEARS, COUNTLESS MEMORIES, AND THE BEST THAT’S YET TO COME
             </textPath>
           </text>
         </svg>
 
-        <!-- Continuous Looping Animated Bowling Strike Illustration -->
+        <!-- Continuous Looping Hand-Drawn White Outline Bowling Strike Illustration -->
         <div class="bowling-stage-box" id="bowlingGraphic" title="Tap for a strike sparkle!">
           <svg class="bowling-svg" viewBox="0 0 240 120">
             <!-- Alley Floor Shadow -->
-            <ellipse cx="132" cy="105" rx="76" ry="7" fill="rgba(22, 3, 6, 0.38)" />
+            <ellipse cx="132" cy="105" rx="76" ry="7" fill="rgba(22, 3, 6, 0.35)" />
 
             <!-- Strike Impact Spark Lines -->
-            <g class="strike-sparks" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+            <g class="strike-sparks" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round">
               <line x1="108" y1="54" x2="94" y2="42" />
               <line x1="116" y1="45" x2="108" y2="29" />
               <line x1="128" y1="43" x2="128" y2="25" />
@@ -1121,52 +1150,52 @@
               <line x1="102" y1="68" x2="86" y2="66" />
             </g>
 
-            <!-- 6 Hand-Drawn White Bowling Pins -->
+            <!-- 6 Hand-Drawn White Outline Bowling Pins -->
             <!-- Back Row Pins -->
             <g class="bowling-pin pin-2">
-              <path d="M132,32 C135,32 137,35 137,39 C137,42 135,45 136,49 C138,55 140,62 139,71 C138,75 136,77 132,77 C128,77 126,75 125,71 C124,62 126,55 128,49 C129,45 127,42 127,39 C127,35 129,32 132,32 Z" fill="#FFFFFF" />
-              <rect x="128" y="43" width="8" height="2" fill="#560b17" />
-              <rect x="127.5" y="46.5" width="9" height="1.8" fill="#560b17" />
+              <path d="M132,32 C135,32 137,35 137,39 C137,42 135,45 136,49 C138,55 140,62 139,71 C138,75 136,77 132,77 C128,77 126,75 125,71 C124,62 126,55 128,49 C129,45 127,42 127,39 C127,35 129,32 132,32 Z" fill="#560b17" stroke="#FFFFFF" stroke-width="1.6" />
+              <line x1="128.5" y1="43" x2="135.5" y2="43" stroke="#FFFFFF" stroke-width="1.3" />
+              <line x1="128" y1="46.5" x2="136" y2="46.5" stroke="#FFFFFF" stroke-width="1.3" />
             </g>
 
             <g class="bowling-pin pin-3">
-              <path d="M150,30 C153,30 155,33 155,37 C155,40 153,43 154,47 C156,53 158,60 157,69 C156,73 154,75 150,75 C146,75 144,73 143,69 C142,60 144,53 146,47 C147,43 145,40 145,37 C145,33 147,30 150,30 Z" fill="#FFFFFF" />
-              <rect x="146" y="41" width="8" height="2" fill="#560b17" />
-              <rect x="145.5" y="44.5" width="9" height="1.8" fill="#560b17" />
+              <path d="M150,30 C153,30 155,33 155,37 C155,40 153,43 154,47 C156,53 158,60 157,69 C156,73 154,75 150,75 C146,75 144,73 143,69 C142,60 144,53 146,47 C147,43 145,40 145,37 C145,33 147,30 150,30 Z" fill="#560b17" stroke="#FFFFFF" stroke-width="1.6" />
+              <line x1="146.5" y1="41" x2="153.5" y2="41" stroke="#FFFFFF" stroke-width="1.3" />
+              <line x1="146" y1="44.5" x2="154" y2="44.5" stroke="#FFFFFF" stroke-width="1.3" />
             </g>
 
             <g class="bowling-pin pin-4">
-              <path d="M168,33 C171,33 173,36 173,40 C173,43 171,46 172,50 C174,56 176,63 175,72 C174,76 172,78 168,78 C164,78 162,76 161,72 C160,63 162,56 164,50 C165,46 163,43 163,40 C163,36 165,33 168,33 Z" fill="#FFFFFF" />
-              <rect x="164" y="44" width="8" height="2" fill="#560b17" />
-              <rect x="163.5" y="47.5" width="9" height="1.8" fill="#560b17" />
+              <path d="M168,33 C171,33 173,36 173,40 C173,43 171,46 172,50 C174,56 176,63 175,72 C174,76 172,78 168,78 C164,78 162,76 161,72 C160,63 162,56 164,50 C165,46 163,43 163,40 C163,36 165,33 168,33 Z" fill="#560b17" stroke="#FFFFFF" stroke-width="1.6" />
+              <line x1="164.5" y1="44" x2="171.5" y2="44" stroke="#FFFFFF" stroke-width="1.3" />
+              <line x1="164" y1="47.5" x2="172" y2="47.5" stroke="#FFFFFF" stroke-width="1.3" />
             </g>
 
             <!-- Front Row Pins -->
             <g class="bowling-pin pin-1">
-              <path d="M122,44 C125,44 127,47 127,51 C127,54 125,57 126,61 C128,67 130,74 129,83 C128,87 126,89 122,89 C118,89 116,87 115,83 C114,74 116,67 118,61 C119,57 117,54 117,51 C117,47 119,44 122,44 Z" fill="#FFFFFF" stroke="#560b17" stroke-width="1.2" />
-              <rect x="118" y="55" width="8" height="2" fill="#560b17" />
-              <rect x="117.5" y="58.5" width="9" height="1.8" fill="#560b17" />
+              <path d="M122,44 C125,44 127,47 127,51 C127,54 125,57 126,61 C128,67 130,74 129,83 C128,87 126,89 122,89 C118,89 116,87 115,83 C114,74 116,67 118,61 C119,57 117,54 117,51 C117,47 119,44 122,44 Z" fill="#560b17" stroke="#FFFFFF" stroke-width="1.7" />
+              <line x1="118.5" y1="55" x2="125.5" y2="55" stroke="#FFFFFF" stroke-width="1.3" />
+              <line x1="118" y1="58.5" x2="126" y2="58.5" stroke="#FFFFFF" stroke-width="1.3" />
             </g>
 
             <g class="bowling-pin pin-5">
-              <path d="M142,42 C145,42 147,45 147,49 C147,52 145,55 146,59 C148,65 150,72 149,81 C148,85 146,87 142,87 C138,87 136,85 135,81 C134,72 136,65 138,59 C139,55 137,52 137,49 C137,45 139,42 142,42 Z" fill="#FFFFFF" stroke="#560b17" stroke-width="1.2" />
-              <rect x="138" y="53" width="8" height="2" fill="#560b17" />
-              <rect x="137.5" y="56.5" width="9" height="1.8" fill="#560b17" />
+              <path d="M142,42 C145,42 147,45 147,49 C147,52 145,55 146,59 C148,65 150,72 149,81 C148,85 146,87 142,87 C138,87 136,85 135,81 C134,72 136,65 138,59 C139,55 137,52 137,49 C137,45 139,42 142,42 Z" fill="#560b17" stroke="#FFFFFF" stroke-width="1.7" />
+              <line x1="138.5" y1="53" x2="145.5" y2="53" stroke="#FFFFFF" stroke-width="1.3" />
+              <line x1="138" y1="56.5" x2="146" y2="56.5" stroke="#FFFFFF" stroke-width="1.3" />
             </g>
 
             <g class="bowling-pin pin-6">
-              <path d="M160,46 C163,46 165,49 165,53 C165,56 163,59 164,63 C166,69 168,76 167,85 C166,89 164,91 160,91 C156,91 154,89 153,85 C152,76 154,69 156,63 C157,59 155,56 155,53 C155,49 157,46 160,46 Z" fill="#FFFFFF" stroke="#560b17" stroke-width="1.2" />
-              <rect x="156" y="57" width="8" height="2" fill="#560b17" />
-              <rect x="155.5" y="60.5" width="9" height="1.8" fill="#560b17" />
+              <path d="M160,46 C163,46 165,49 165,53 C165,56 163,59 164,63 C166,69 168,76 167,85 C166,89 164,91 160,91 C156,91 154,89 153,85 C152,76 154,69 156,63 C157,59 155,56 155,53 C155,49 157,46 160,46 Z" fill="#560b17" stroke="#FFFFFF" stroke-width="1.7" />
+              <line x1="156.5" y1="57" x2="163.5" y2="57" stroke="#FFFFFF" stroke-width="1.3" />
+              <line x1="156" y1="60.5" x2="164" y2="60.5" stroke="#FFFFFF" stroke-width="1.3" />
             </g>
 
-            <!-- White Bowling Ball with 3 Finger Holes -->
+            <!-- Hand-Drawn White Outline Bowling Ball with 3 Finger Holes -->
             <g class="bowling-ball-group">
-              <circle cx="96" cy="82" r="21" fill="#FFFFFF" stroke="#560b17" stroke-width="2" />
-              <circle cx="91" cy="73" r="2.4" fill="#560b17" />
-              <circle cx="99" cy="72" r="2.4" fill="#560b17" />
-              <circle cx="96" cy="80" r="2.6" fill="#560b17" />
-              <path d="M82,82 A14,14 0 0,1 89,69" fill="none" stroke="#560b17" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="96" cy="82" r="21" fill="#560b17" stroke="#FFFFFF" stroke-width="2.1" />
+              <circle cx="91" cy="73" r="2.2" fill="#FFFFFF" />
+              <circle cx="99" cy="72" r="2.2" fill="#FFFFFF" />
+              <circle cx="96" cy="80" r="2.4" fill="#FFFFFF" />
+              <path d="M82,82 A14,14 0 0,1 89,69" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
             </g>
           </svg>
         </div>
@@ -1174,32 +1203,57 @@
         <!-- Staggered Kinetic Invitation Copy -->
         <div class="invite-copy-block">
           <p class="invite-subhead kinetic-line delay-1">
-            join us for a very special<br>
-            night to celebrate
+            JOIN US FOR A VERY SPECIAL<br>
+            NIGHT TO CELEBRATE
           </p>
 
-          <h2 class="invite-name-kent kinetic-line delay-2">Kent</h2>
+          <!-- Luminous Shimmering Handwritten Calligraphic "Kent" Signature -->
+          <div class="kent-signature-wrap kinetic-line delay-2" aria-label="Kent">
+            <svg class="kent-signature-svg" viewBox="0 0 260 92">
+              <defs>
+                <linearGradient id="kentLuminousShimmer" x1="-60%" y1="0%" x2="160%" y2="0%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="35%" stop-color="#FFF5D6" />
+                  <stop offset="50%" stop-color="#FFE082">
+                    <animate attributeName="offset" values="0.15;0.85;0.15" dur="3.4s" repeatCount="indefinite" />
+                  </stop>
+                  <stop offset="65%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#FFF8E7" />
+                </linearGradient>
+              </defs>
+              <!-- 'K' vertical stem & sweeping arm/leg -->
+              <path d="M52,18 C43,34 32,54 22,68" fill="none" stroke="url(#kentLuminousShimmer)" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M78,24 C63,36 47,44 37,48 C47,53 52,69 65,67 C73,66 80,58 88,52" fill="none" stroke="url(#kentLuminousShimmer)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 'e' + 'n' + 't' flowing calligraphic strokes -->
+              <path d="M86,53 C95,53 102,48 101,44 C100,41 92,42 88,49 C85,55 90,61 98,60 C105,59 112,51 116,45 C115,51 113,56 113,59 C118,52 126,45 131,46 C135,47 132,56 136,59 C141,61 152,54 162,42 C173,29 183,16 190,8 C176,28 159,56 144,82" fill="none" stroke="url(#kentLuminousShimmer)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Signature sweeping crossbar of 't' -->
+              <path d="M142,35 C168,32 196,31 224,32" fill="none" stroke="url(#kentLuminousShimmer)" stroke-width="2.9" stroke-linecap="round" />
+            </svg>
+          </div>
 
           <p class="invite-turning kinetic-line delay-3">
-            turning eighteen!
+            TURNING EIGHTEEN!
           </p>
 
           <hr class="dotted-divider kinetic-line delay-4" />
 
           <div class="invite-details kinetic-line delay-5" id="venueDetailsBtn" title="Tap to copy venue address">
-            <strong>Sunday | december 20</strong><br>
-            20:00 PM at bowling lecce - surbo<br>
-            Ss613 (km 32) 73010 lecce
+            <strong>SUNDAY | DECEMBER 20</strong><br>
+            20:00 PM AT BOWLING<br>
+            LECCE – SURBO<br>
+            SS613 (KM 32) 73010 LECCE
           </div>
 
           <hr class="dotted-divider kinetic-line delay-6" />
 
           <p class="invite-tagline kinetic-line delay-6">
-            Eighteen years in the making. Let’s celebrate with strikes, spares, and memories that last forever!
+            EIGHTEEN YEARS IN THE MAKING. LET’S<br>
+            CELEBRATE WITH STRIKES, SPARES,<br>
+            AND MEMORIES THAT LAST FOREVER!
           </p>
 
           <div class="invite-rsvp kinetic-line delay-7" id="rsvpBtn">
-            Conferma entro il 17 dicembre
+            CONFERMA ENTRO IL 17 DICEMBRE
           </div>
         </div>
       </div>
@@ -1225,6 +1279,7 @@
      */
     (function () {
       const appShell = document.getElementById('appShell');
+      const guestGreeting = document.getElementById('guestGreeting');
       const stages = {
         1: document.getElementById('stage-1'),
         2: document.getElementById('stage-2'),
@@ -1233,6 +1288,15 @@
       const stageDots = document.querySelectorAll('.stage-dot');
       const replayBtn = document.getElementById('replayBtn');
       const toastBanner = document.getElementById('toastBanner');
+
+      // Dynamic Guest Name Personalization (?to=Marica | ?to=Stefania | ?to=Diego | ?to=Andrea)
+      const params = new URLSearchParams(window.location.search);
+      const customGuest = params.get('to') || params.get('guest');
+      if (customGuest && customGuest.trim()) {
+        const cleanName = customGuest.trim();
+        guestGreeting.innerHTML = `${cleanName},<br>you’re invited to my party!`;
+        document.title = `Kent's 18th Birthday Invitation — For ${cleanName}`;
+      }
 
       // Interactive elements
       const closedEnvelope = document.getElementById('closedEnvelope');
