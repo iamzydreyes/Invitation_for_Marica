@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kent's 18th Birthday Invitation — For Marica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-paper: #f6f3ee;
+      --bg-outer: #ebe5dc;
+      --burgundy-dark: #450811;
+      --burgundy-main: #5e0d1a;
+      --burgundy-rich: #7a1424;
+      --burgundy-card: #560b17;
+      --gold-light: #f6e2a6;
+      --gold-mid: #d4af37;
+      --gold-deep: #9c7818;
+      --cream-liner: #faf6ee;
+      --ink-dark: #2c1418;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(212, 175, 55, 0.1), transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(94, 13, 26, 0.08), transparent 50%),
+        radial-gradient(rgba(94, 13, 26, 0.07) 1px, transparent 0),
+        radial-gradient(rgba(160, 130, 95, 0.09) 0.8px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 24px 24px;
+      background-position: 0 0, 0 0, 0 0, 12px 16px;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--ink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Ambient floating gold dust canvas */
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       2. RESPONSIVE PORTRAIT INVITATION SHELL
+       ========================================================================== */
+    .invitation-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 780px;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(94, 13, 26, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(160, 130, 95, 0.1) 0.8px, transparent 0);
+      background-size: 35px 35px, 23px 23px;
+      background-position: 0 0, 11px 17px;
+      box-shadow: 0 26px 64px rgba(56, 8, 16, 0.2), 0 4px 18px rgba(0, 0, 0, 0.07);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.8s ease;
+    }
+
+    .invitation-shell.on-stage-3 {
+      background-color: var(--burgundy-card);
+    }
+
+    @media (max-width: 450px) {
+      .invitation-shell {
+        max-width: 100%;
+        max-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* ==========================================================================
+       3. STAGE TRANSITION SYSTEM
+       ========================================================================== */
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 46px 24px 58px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px) scale(0.98);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.8s;
+      z-index: 2;
+    }
+
+    .stage.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 5;
+    }
+
+    /* ==========================================================================
+       4. STAGE 1: CLOSED WOVEN BURGUNDY ENVELOPE & EMBOSSED GOLD WAX SEAL
+       ========================================================================== */
+    .stage1-header {
+      text-align: center;
+      margin-top: 10px;
+      z-index: 3;
+      animation: fadeDownIn 0.9s ease-out both;
+    }
+
+    .stage1-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.55rem, 6vw, 1.95rem);
+      line-height: 1.28;
+      letter-spacing: 0.05em;
+      color: var(--burgundy-main);
+      text-transform: uppercase;
+    }
+
+    .closed-envelope-wrapper {
+      position: relative;
+      width: 92%;
+      max-width: 340px;
+      aspect-ratio: 1.44 / 1;
+      cursor: pointer;
+      z-index: 4;
+      perspective: 1100px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: floatGentle 4.2s ease-in-out infinite;
+    }
+
+    .closed-envelope-wrapper:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .closed-envelope-wrapper:active {
+      transform: scale(0.98);
+    }
+
+    .closed-envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 3px),
+        linear-gradient(145deg, var(--burgundy-rich) 0%, var(--burgundy-main) 55%, var(--burgundy-dark) 100%);
+      box-shadow:
+        0 22px 40px rgba(69, 8, 17, 0.32),
+        0 6px 14px rgba(0, 0, 0, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .envelope-folds-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Hinged Top Flap */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      transform-origin: top center;
+      transition: transform 0.78s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      filter: drop-shadow(0 6px 10px rgba(32, 4, 8, 0.45));
+    }
+
+    .closed-envelope-wrapper.opening .envelope-top-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Embossed Gold Wax Seal with Botanical & "18" Crest */
+    .wax-seal-btn {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      z-index: 6;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .closed-envelope-wrapper:hover .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .closed-envelope-wrapper.opening .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.34);
+      opacity: 0;
+    }
+
+    .wax-seal-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 10px rgba(30, 4, 8, 0.55));
+    }
+
+    /* Pulsing Tap Prompt Pill */
+    .tap-instruction {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(94, 13, 26, 0.07);
+      border: 1px solid rgba(94, 13, 26, 0.18);
+      color: var(--burgundy-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      z-index: 4;
+      animation: pulsePrompt 2.2s ease-in-out infinite;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .tap-instruction:hover {
+      background: rgba(94, 13, 26, 0.13);
+      transform: scale(1.03);
+    }
+
+    .tap-instruction svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. STAGE 2: OPEN WOVEN BURGUNDY ENVELOPE, KEN POP-UP & VELVET RIBBON KEY
+       ========================================================================== */
+    #stage-2 {
+      padding-top: 24px;
+      padding-bottom: 54px;
+    }
+
+    .stage2-scene {
+      position: relative;
+      width: 100%;
+      max-width: 368px;
+      height: 490px;
+      margin-top: auto;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Layer 1 (Back): Open Woven Burgundy Envelope & Cream Textured Liner */
+    .open-envelope-back {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 344px;
+      height: 455px;
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 20px 30px rgba(69, 8, 17, 0.26));
+    }
+
+    /* Layer 2 (Middle): Ken's Exact Cutout Photo Popping Up From Inside Pocket */
+    .kent-popup-container {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      width: 310px;
+      z-index: 2;
+      cursor: pointer;
+      transform: translateX(-50%) translateY(135px) scale(0.84);
+      opacity: 0;
+      transition: transform 1.05s cubic-bezier(0.34, 1.48, 0.42, 1),
+                  opacity 0.55s ease;
+    }
+
+    #stage-2.active .kent-popup-container {
+      transform: translateX(-50%) translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .kent-bob-wrapper {
+      width: 100%;
+      animation: kentJoyBob 3.5s ease-in-out 1.05s infinite;
+      transform-origin: bottom center;
+    }
+
+    .kent-photo-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.22));
+      transition: transform 0.3s ease;
+    }
+
+    .kent-popup-container:hover .kent-photo-img {
+      transform: scale(1.025);
+    }
+
+    /* Layer 3 (Front): Woven Burgundy Envelope Front Pocket Flaps */
+    .open-envelope-front {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 344px;
+      height: 455px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Layer 4 (Interactive Key): Dark Burgundy Velvet Ribbon Bow at Pocket Junction */
+    .ribbon-key-btn {
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 156px;
+      height: 118px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: ribbonBreath 2.8s ease-in-out infinite;
+    }
+
+    .ribbon-key-btn:hover {
+      transform: translateX(-50%) scale(1.08);
+    }
+
+    .ribbon-key-btn:active {
+      transform: translateX(-50%) scale(0.95);
+    }
+
+    .ribbon-key-halo {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 226, 166, 0.65) 0%, rgba(212, 175, 55, 0) 72%);
+      animation: haloPulse 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .ribbon-bow-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 8px 14px rgba(28, 3, 7, 0.58));
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+
+    .ribbon-key-btn.unlocking .ribbon-bow-svg {
+      transform: scale(1.38) rotate(-6deg);
+      opacity: 0;
+    }
+
+    /* ==========================================================================
+       6. STAGE 3: BURGUNDY ARCH INVITATION CARD & LOOPING BOWLING ANIMATION
+       ========================================================================== */
+    #stage-3 {
+      padding: 16px 16px 52px;
+      background-color: var(--burgundy-card);
+      justify-content: center;
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 1.05s;
+    }
+
+    .burgundy-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.4;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.14) 0.7px, transparent 0),
+        radial-gradient(rgba(20, 3, 5, 0.35) 1px, transparent 0),
+        radial-gradient(rgba(255, 235, 215, 0.09) 0.9px, transparent 0);
+      background-size: 29px 29px, 19px 19px, 43px 43px;
+      background-position: 0 0, 9px 13px, 21px 5px;
+    }
+
+    /* White Arch Frame (Open-top curved arch, clean rectangular corners at bottom) */
+    .arch-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-top: none;
+      border-radius: 999px 999px 8px 8px;
+      padding: 10px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 3;
+      color: var(--white);
+      text-align: center;
+      box-shadow: inset 0 -18px 28px rgba(25, 3, 7, 0.28);
+    }
+
+    /* Arched SVG Curved Header Text */
+    .arch-header-svg {
+      width: 100%;
+      max-width: 334px;
+      height: 108px;
+      margin-top: 2px;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+
+    .arch-curved-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.4px;
+      font-weight: 500;
+      letter-spacing: 0.145em;
+      fill: var(--white);
+      text-transform: uppercase;
+    }
+
+    /* Continuous Looping Hand-Drawn Bowling Strike Illustration */
+    .bowling-stage-box {
+      position: relative;
+      width: 215px;
+      height: 98px;
+      margin-top: -26px;
+      margin-bottom: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .bowling-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .bowling-ball-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ballRollStrike 3.4s cubic-bezier(0.25, 0.85, 0.35, 1) infinite;
+    }
+
+    .bowling-pin {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+
+    .pin-1 { animation: pinScatter1 3.4s ease-out infinite; }
+    .pin-2 { animation: pinScatter2 3.4s ease-out infinite; }
+    .pin-3 { animation: pinScatter3 3.4s ease-out infinite; }
+    .pin-4 { animation: pinScatter4 3.4s ease-out infinite; }
+    .pin-5 { animation: pinScatter5 3.4s ease-out infinite; }
+    .pin-6 { animation: pinScatter6 3.4s ease-out infinite; }
+
+    .strike-sparks {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: strikeBurst 3.4s ease-out infinite;
+    }
+
+    /* Staggered Kinetic Invitation Typography */
+    .invite-copy-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+      justify-content: space-evenly;
+    }
+
+    .kinetic-line {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    #stage-3.active .kinetic-line {
+      animation: kineticReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #stage-3.active .delay-1 { animation-delay: 0.2s; }
+    #stage-3.active .delay-2 { animation-delay: 0.4s; }
+    #stage-3.active .delay-3 { animation-delay: 0.6s; }
+    #stage-3.active .delay-4 { animation-delay: 0.78s; }
+    #stage-3.active .delay-5 { animation-delay: 0.95s; }
+    #stage-3.active .delay-6 { animation-delay: 1.12s; }
+    #stage-3.active .delay-7 { animation-delay: 1.28s; }
+
+    .invite-subhead {
+      font-size: 0.74rem;
+      font-weight: 500;
+      line-height: 1.48;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .invite-name-kent {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(3.3rem, 13vw, 4.1rem);
+      font-weight: 600;
+      line-height: 0.9;
+      color: var(--white);
+      margin: 2px 0;
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.24);
+    }
+
+    .invite-turning {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .dotted-divider {
+      width: 82%;
+      border: none;
+      border-top: 2px dotted rgba(255, 255, 255, 0.78);
+      margin: 2px 0;
+    }
+
+    .invite-details {
+      font-size: 0.73rem;
+      font-weight: 500;
+      line-height: 1.54;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 8px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .invite-details:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.02);
+    }
+
+    .invite-details strong {
+      font-weight: 700;
+    }
+
+    .invite-tagline {
+      font-size: 0.65rem;
+      font-weight: 400;
+      line-height: 1.52;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      max-width: 94%;
+      opacity: 0.95;
+    }
+
+    .invite-rsvp {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .invite-rsvp:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: scale(1.03);
+    }
+
+    /* ==========================================================================
+       7. DISCREET BOTTOM CONTROLS & TOAST FEEDBACK
+       ========================================================================== */
+    .bottom-controls {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .stage-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+
+    .stage-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(94, 13, 26, 0.32);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .invitation-shell.on-stage-3 .stage-dot {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .stage-dot.active {
+      width: 16px;
+      border-radius: 999px;
+      background: var(--burgundy-main);
+    }
+
+    .invitation-shell.on-stage-3 .stage-dot.active {
+      background: var(--white);
+    }
+
+    .replay-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(45, 5, 11, 0.62);
+      backdrop-filter: blur(6px);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .replay-btn.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .replay-btn:hover {
+      background: rgba(45, 5, 11, 0.85);
+      transform: scale(1.04);
+    }
+
+    /* Toast Message Box */
+    .toast-banner {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(36, 4, 9, 0.94);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Interactive Sparkle Particles */
+    .sparkle-particle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 30;
+      border-radius: 50%;
+      animation: particleBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ==========================================================================
+       8. KEYFRAME ANIMATIONS
+       ========================================================================== */
+    @keyframes fadeDownIn {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    @keyframes pulsePrompt {
+      0%, 100% { transform: scale(1); opacity: 0.88; }
+      50%      { transform: scale(1.04); opacity: 1; }
+    }
+
+    @keyframes kentJoyBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      35%      { transform: translateY(-7px) rotate(0.9deg); }
+      70%      { transform: translateY(-3px) rotate(-0.7deg); }
+    }
+
+    @keyframes ribbonBreath {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50%      { transform: translateX(-50%) scale(1.05); }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.88); opacity: 0.45; }
+      50%      { transform: scale(1.22); opacity: 0.9; }
+    }
+
+    @keyframes kineticReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes particleBurst {
+      0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    @keyframes ballRollStrike {
+      0%   { transform: translate(-75px, 14px) rotate(-180deg) scale(0.88); opacity: 0; }
+      10%  { opacity: 1; }
+      38%  { transform: translate(0px, 0px) rotate(0deg) scale(1); opacity: 1; }
+      52%  { transform: translate(18px, -6px) rotate(55deg) scale(0.95); opacity: 0.9; }
+      68%  { transform: translate(32px, -11px) rotate(110deg) scale(0.88); opacity: 0; }
+      100% { transform: translate(-75px, 14px) rotate(-180deg) scale(0.88); opacity: 0; }
+    }
+
+    @keyframes strikeBurst {
+      0%, 35%  { opacity: 0; transform: scale(0.4); }
+      41%      { opacity: 1; transform: scale(1.12); }
+      56%      { opacity: 0; transform: scale(1.35); }
+      100%     { opacity: 0; transform: scale(0.4); }
+    }
+
+    @keyframes pinScatter1 {
+      0%, 36%  { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      55%      { transform: translate(-24px, -18px) rotate(-68deg); opacity: 1; }
+      74%      { transform: translate(-32px, -10px) rotate(-95deg); opacity: 0; }
+      84%      { transform: translate(0, -14px) rotate(0deg); opacity: 0; }
+      94%, 100%{ transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes pinScatter2 {
+      0%, 37%  { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      56%      { transform: translate(-14px, -26px) rotate(-42deg); opacity: 1; }
+      74%      { transform: translate(-18px, -18px) rotate(-65deg); opacity: 0; }
+      84%      { transform: translate(0, -14px) rotate(0deg); opacity: 0; }
+      94%, 100%{ transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes pinScatter3 {
+      0%, 37%  { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      56%      { transform: translate(0px, -28px) rotate(18deg); opacity: 1; }
+      74%      { transform: translate(4px, -20px) rotate(35deg); opacity: 0; }
+      84%      { transform: translate(0, -14px) rotate(0deg); opacity: 0; }
+      94%, 100%{ transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes pinScatter4 {
+      0%, 38%  { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      57%      { transform: translate(16px, -24px) rotate(48deg); opacity: 1; }
+      74%      { transform: translate(22px, -15px) rotate(72deg); opacity: 0; }
+      84%      { transform: translate(0, -14px) rotate(0deg); opacity: 0; }
+      94%, 100%{ transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes pinScatter5 {
+      0%, 38%  { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      57%      { transform: translate(26px, -16px) rotate(74deg); opacity: 1; }
+      74%      { transform: translate(34px, -8px) rotate(98deg); opacity: 0; }
+      84%      { transform: translate(0, -14px) rotate(0deg); opacity: 0; }
+      94%, 100%{ transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes pinScatter6 {
+      0%, 39%  { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      58%      { transform: translate(-20px, -12px) rotate(-55deg); opacity: 1; }
+      74%      { transform: translate(-26px, -4px) rotate(-80deg); opacity: 0; }
+      84%      { transform: translate(0, -14px) rotate(0deg); opacity: 0; }
+      94%, 100%{ transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Floating Gold Dust Particles -->
+  <canvas id="dust-canvas"></canvas>
+
+  <main class="invitation-shell" id="appShell">
+    <!-- Subtle Toast Notification -->
+    <div class="toast-banner" id="toastBanner"></div>
+
+    <!-- ========================================================================
+         STAGE 1: CLOSED BURGUNDY ENVELOPE & EMBOSSED GOLD WAX SEAL
+         ======================================================================== -->
+    <section class="stage active" id="stage-1" aria-label="Closed Envelope Invitation">
+      <header class="stage1-header">
+        <h1 class="stage1-title">
+          Marica, you’re invited to<br>
+          my party!
+        </h1>
+      </header>
+
+      <!-- Closed Woven Burgundy Envelope -->
+      <div class="closed-envelope-wrapper" id="closedEnvelope" role="button" tabindex="0" aria-label="Tap the envelope to open">
+        <div class="closed-envelope-body">
+          <svg class="envelope-folds-svg" viewBox="0 0 340 240" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="leftFlapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#761423" />
+                <stop offset="100%" stop-color="#4A0812" />
+              </linearGradient>
+              <linearGradient id="rightFlapGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#701220" />
+                <stop offset="100%" stop-color="#450711" />
+              </linearGradient>
+              <linearGradient id="bottomFlapGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#831828" />
+                <stop offset="40%" stop-color="#610E1B" />
+                <stop offset="100%" stop-color="#42060F" />
+              </linearGradient>
+            </defs>
+            <!-- Left Side Fold -->
+            <polygon points="0,0 175,126 0,240" fill="url(#leftFlapGrad)" />
+            <!-- Right Side Fold -->
+            <polygon points="340,0 165,126 340,240" fill="url(#rightFlapGrad)" />
+            <!-- Bottom Envelope Pocket Flap -->
+            <polygon points="0,240 170,108 340,240" fill="url(#bottomFlapGrad)" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+          </svg>
+        </div>
+
+        <!-- Top Hinged Flap -->
+        <svg class="envelope-top-flap" viewBox="0 0 340 150" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="topFlapGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#8A1A2B" />
+              <stop offset="68%" stop-color="#640F1D" />
+              <stop offset="100%" stop-color="#4A0812" />
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L340,0 L182,138 Q170,148 158,138 Z" fill="url(#topFlapGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+        </svg>
+
+        <!-- Embossed Gold Wax Seal with Botanical & "18" Crest -->
+        <button type="button" class="wax-seal-btn" aria-label="Gold wax seal">
+          <svg class="wax-seal-svg" viewBox="0 0 120 120">
+            <defs>
+              <radialGradient id="waxGoldRim" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#FFF2B8" />
+                <stop offset="35%" stop-color="#E5C158" />
+                <stop offset="75%" stop-color="#B88E23" />
+                <stop offset="100%" stop-color="#7D5C0D" />
+              </radialGradient>
+              <radialGradient id="waxGoldInner" cx="42%" cy="38%" r="62%">
+                <stop offset="0%" stop-color="#D7B245" />
+                <stop offset="65%" stop-color="#BC9326" />
+                <stop offset="100%" stop-color="#8C6811" />
+              </radialGradient>
+            </defs>
+
+            <!-- Organic melted wax outer silhouette -->
+            <path d="M60,8 C72,7 82,12 91,18 C101,25 109,35 111,48 C113,60 110,73 104,84 C97,96 87,106 73,110 C60,113 46,111 35,105 C23,98 13,88 10,74 C7,61 10,46 17,34 C24,22 35,12 48,9 C52,8 56,8 60,8 Z"
+                  fill="url(#waxGoldRim)" />
+
+            <!-- Recessed inner seal stamp circle -->
+            <circle cx="60" cy="60" r="39" fill="url(#waxGoldInner)" stroke="#F6DC84" stroke-width="1.6" opacity="0.95" />
+            <circle cx="60" cy="60" r="35" fill="none" stroke="#85620F" stroke-width="1" opacity="0.65" />
+
+            <!-- Embossed Botanical Wreath & "18" Crest -->
+            <g stroke="#FFF1B8" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.9">
+              <path d="M36,78 Q28,60 38,40" />
+              <path d="M84,78 Q92,60 82,40" />
+              <circle cx="33" cy="64" r="2" fill="#F3D36B" />
+              <circle cx="33" cy="51" r="2" fill="#F3D36B" />
+              <circle cx="87" cy="64" r="2" fill="#F3D36B" />
+              <circle cx="87" cy="51" r="2" fill="#F3D36B" />
+            </g>
+            <text x="60" y="68" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="25" fill="#FFF3C4" letter-spacing="1">18</text>
+
+            <!-- Gold Wax Droplets -->
+            <circle cx="96" cy="94" r="3.2" fill="url(#waxGoldRim)" />
+            <circle cx="103" cy="87" r="1.8" fill="url(#waxGoldRim)" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tap Instruction Below Envelope -->
+      <button type="button" class="tap-instruction" id="stage1Prompt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+        </svg>
+        <span>TAP THE ENVELOPE TO OPEN</span>
+      </button>
+    </section>
+
+    <!-- ========================================================================
+         STAGE 2: OPEN WOVEN ENVELOPE, KEN CUTOUT POP-UP & VELVET RIBBON KEY
+         ======================================================================== -->
+    <section class="stage" id="stage-2" aria-label="Kent Birthday Envelope Reveal">
+      <div class="stage2-scene">
+        <!-- Layer 1 (Back): Woven Burgundy Open Envelope & Cream Liner -->
+        <svg class="open-envelope-back" viewBox="0 0 360 480" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="wovenBurgundy" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="4" fill="#630E1B" />
+              <rect x="0" y="0" width="2" height="2" fill="#731322" />
+              <rect x="2" y="2" width="2" height="2" fill="#520914" />
+            </pattern>
+            <linearGradient id="linerGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF8" />
+              <stop offset="65%" stop-color="#F5EFE3" />
+              <stop offset="100%" stop-color="#E5DCCB" />
+            </linearGradient>
+          </defs>
+          <!-- Open Top Envelope Flap -->
+          <path d="M18,185 Q18,158 42,140 L162,52 Q180,38 198,52 L318,140 Q342,158 342,185 L342,455 L18,455 Z" fill="url(#wovenBurgundy)" />
+          <!-- Cream Textured Inner Liner -->
+          <path d="M32,190 Q32,168 54,152 L166,70 Q180,60 194,70 L306,152 Q328,168 328,190 L328,440 L32,440 Z" fill="url(#linerGrad)" />
+          <!-- Inner Shadow Depth -->
+          <rect x="32" y="235" width="296" height="205" fill="rgba(58, 7, 15, 0.14)" />
+        </svg>
+
+        <!-- Layer 2 (Middle): Ken's Exact Transparent Cutout Photo Popping Up -->
+        <div class="kent-popup-container" id="kentPhotoTrigger" title="Tap to unlock your invitation">
+          <div class="kent-bob-wrapper">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0694/2323/5385/files/ken_png.png?v=1796931270"
+              alt="Kent turning 18"
+              class="kent-photo-img"
+            />
+          </div>
+        </div>
+
+        <!-- Layer 3 (Front): Woven Burgundy Envelope Pocket Flaps Overlapping Ken's Lower Torso -->
+        <svg class="open-envelope-front" viewBox="0 0 360 480" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pocketLeftShade" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.06)" />
+              <stop offset="100%" stop-color="rgba(25,2,6,0.34)" />
+            </linearGradient>
+            <linearGradient id="pocketRightShade" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.05)" />
+              <stop offset="100%" stop-color="rgba(25,2,6,0.38)" />
+            </linearGradient>
+            <linearGradient id="pocketBottomShade" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.08)" />
+              <stop offset="100%" stop-color="rgba(20,2,5,0.42)" />
+            </linearGradient>
+          </defs>
+          <!-- Left Front Flap -->
+          <path d="M18,185 L168,295 Q180,304 166,316 L18,455 Z" fill="url(#wovenBurgundy)" />
+          <path d="M18,185 L168,295 Q180,304 166,316 L18,455 Z" fill="url(#pocketLeftShade)" />
+          <!-- Right Front Flap -->
+          <path d="M342,185 L192,295 Q180,304 194,316 L342,455 Z" fill="url(#wovenBurgundy)" />
+          <path d="M342,185 L192,295 Q180,304 194,316 L342,455 Z" fill="url(#pocketRightShade)" />
+          <!-- Bottom Front Flap -->
+          <path d="M18,455 L162,334 Q180,318 198,334 L342,455 Z" fill="url(#wovenBurgundy)" />
+          <path d="M18,455 L162,334 Q180,318 198,334 L342,455 Z" fill="url(#pocketBottomShade)" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+        </svg>
+
+        <!-- Layer 4 (Interactive Key): Dark Burgundy Velvet Ribbon Bow -->
+        <button type="button" class="ribbon-key-btn" id="velvetRibbonBtn" aria-label="Tap the ribbon to unlock your invitation">
+          <span class="ribbon-key-halo"></span>
+          <svg class="ribbon-bow-svg" viewBox="0 0 180 135">
+            <defs>
+              <linearGradient id="velvetLeftLoop" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6B101E" />
+                <stop offset="48%" stop-color="#450711" />
+                <stop offset="100%" stop-color="#240207" />
+              </linearGradient>
+              <linearGradient id="velvetRightLoop" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#6B101E" />
+                <stop offset="48%" stop-color="#450711" />
+                <stop offset="100%" stop-color="#240207" />
+              </linearGradient>
+              <linearGradient id="velvetTail" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#3E050E" />
+                <stop offset="60%" stop-color="#590B17" />
+                <stop offset="100%" stop-color="#240207" />
+              </linearGradient>
+              <radialGradient id="velvetKnot" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#781322" />
+                <stop offset="60%" stop-color="#42060F" />
+                <stop offset="100%" stop-color="#1E0206" />
+              </radialGradient>
+            </defs>
+
+            <!-- Left Flowing Ribbon Tail -->
+            <path d="M84,48 C68,72 48,98 30,122 L46,120 L55,130 C70,104 82,78 90,52 Z" fill="url(#velvetTail)" />
+            <!-- Right Flowing Ribbon Tail -->
+            <path d="M96,48 C112,72 132,98 150,122 L134,120 L125,130 C110,104 98,78 90,52 Z" fill="url(#velvetTail)" />
+
+            <!-- Left Velvet Bow Loop -->
+            <path d="M86,44 C64,14 16,12 14,38 C12,62 56,64 86,48 Z" fill="url(#velvetLeftLoop)" />
+            <path d="M83,45 C62,31 32,32 28,42 C34,50 62,51 83,46 Z" fill="#1C0205" opacity="0.65" />
+
+            <!-- Right Velvet Bow Loop -->
+            <path d="M94,44 C116,14 164,12 166,38 C168,62 124,64 94,48 Z" fill="url(#velvetRightLoop)" />
+            <path d="M97,45 C118,31 148,32 152,42 C146,50 118,51 97,46 Z" fill="#1C0205" opacity="0.65" />
+
+            <!-- Center Velvet Knot -->
+            <rect x="81" y="34" width="18" height="22" rx="7" fill="url(#velvetKnot)" stroke="rgba(255,215,140,0.25)" stroke-width="0.9" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tap Instruction Below Envelope -->
+      <button type="button" class="tap-instruction" id="stage2Prompt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="7.5" cy="15.5" r="4.5"/>
+          <path d="m21 2-9.6 9.6"/>
+          <path d="m15.5 7.5 3 3L22 7l-3-3"/>
+        </svg>
+        <span>TAP THE RIBBON TO UNLOCK YOUR INVITATION</span>
+      </button>
+    </section>
+
+    <!-- ========================================================================
+         STAGE 3: BURGUNDY ARCH INVITATION CARD & LOOPING BOWLING ANIMATION
+         ======================================================================== -->
+    <section class="stage" id="stage-3" aria-label="Kent 18th Birthday Invitation Details">
+      <div class="burgundy-grain"></div>
+
+      <div class="arch-frame">
+        <!-- Arched Curved Header Text -->
+        <svg class="arch-header-svg" viewBox="0 0 340 130">
+          <defs>
+            <path id="topArchCurve" d="M 22,126 A 148,118 0 0,1 318,126" fill="none" />
+          </defs>
+          <text class="arch-curved-text">
+            <textPath href="#topArchCurve" startOffset="50%" text-anchor="middle">
+              Cheers to eighteen years, countless memories, and the best that’s yet to come
+            </textPath>
+          </text>
+        </svg>
+
+        <!-- Continuous Looping Animated Bowling Strike Illustration -->
+        <div class="bowling-stage-box" id="bowlingGraphic" title="Tap for a strike sparkle!">
+          <svg class="bowling-svg" viewBox="0 0 240 120">
+            <!-- Alley Floor Shadow -->
+            <ellipse cx="132" cy="105" rx="76" ry="7" fill="rgba(22, 3, 6, 0.38)" />
+
+            <!-- Strike Impact Spark Lines -->
+            <g class="strike-sparks" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+              <line x1="108" y1="54" x2="94" y2="42" />
+              <line x1="116" y1="45" x2="108" y2="29" />
+              <line x1="128" y1="43" x2="128" y2="25" />
+              <line x1="140" y1="47" x2="152" y2="33" />
+              <line x1="102" y1="68" x2="86" y2="66" />
+            </g>
+
+            <!-- 6 Hand-Drawn White Bowling Pins -->
+            <!-- Back Row Pins -->
+            <g class="bowling-pin pin-2">
+              <path d="M132,32 C135,32 137,35 137,39 C137,42 135,45 136,49 C138,55 140,62 139,71 C138,75 136,77 132,77 C128,77 126,75 125,71 C124,62 126,55 128,49 C129,45 127,42 127,39 C127,35 129,32 132,32 Z" fill="#FFFFFF" />
+              <rect x="128" y="43" width="8" height="2" fill="#560b17" />
+              <rect x="127.5" y="46.5" width="9" height="1.8" fill="#560b17" />
+            </g>
+
+            <g class="bowling-pin pin-3">
+              <path d="M150,30 C153,30 155,33 155,37 C155,40 153,43 154,47 C156,53 158,60 157,69 C156,73 154,75 150,75 C146,75 144,73 143,69 C142,60 144,53 146,47 C147,43 145,40 145,37 C145,33 147,30 150,30 Z" fill="#FFFFFF" />
+              <rect x="146" y="41" width="8" height="2" fill="#560b17" />
+              <rect x="145.5" y="44.5" width="9" height="1.8" fill="#560b17" />
+            </g>
+
+            <g class="bowling-pin pin-4">
+              <path d="M168,33 C171,33 173,36 173,40 C173,43 171,46 172,50 C174,56 176,63 175,72 C174,76 172,78 168,78 C164,78 162,76 161,72 C160,63 162,56 164,50 C165,46 163,43 163,40 C163,36 165,33 168,33 Z" fill="#FFFFFF" />
+              <rect x="164" y="44" width="8" height="2" fill="#560b17" />
+              <rect x="163.5" y="47.5" width="9" height="1.8" fill="#560b17" />
+            </g>
+
+            <!-- Front Row Pins -->
+            <g class="bowling-pin pin-1">
+              <path d="M122,44 C125,44 127,47 127,51 C127,54 125,57 126,61 C128,67 130,74 129,83 C128,87 126,89 122,89 C118,89 116,87 115,83 C114,74 116,67 118,61 C119,57 117,54 117,51 C117,47 119,44 122,44 Z" fill="#FFFFFF" stroke="#560b17" stroke-width="1.2" />
+              <rect x="118" y="55" width="8" height="2" fill="#560b17" />
+              <rect x="117.5" y="58.5" width="9" height="1.8" fill="#560b17" />
+            </g>
+
+            <g class="bowling-pin pin-5">
+              <path d="M142,42 C145,42 147,45 147,49 C147,52 145,55 146,59 C148,65 150,72 149,81 C148,85 146,87 142,87 C138,87 136,85 135,81 C134,72 136,65 138,59 C139,55 137,52 137,49 C137,45 139,42 142,42 Z" fill="#FFFFFF" stroke="#560b17" stroke-width="1.2" />
+              <rect x="138" y="53" width="8" height="2" fill="#560b17" />
+              <rect x="137.5" y="56.5" width="9" height="1.8" fill="#560b17" />
+            </g>
+
+            <g class="bowling-pin pin-6">
+              <path d="M160,46 C163,46 165,49 165,53 C165,56 163,59 164,63 C166,69 168,76 167,85 C166,89 164,91 160,91 C156,91 154,89 153,85 C152,76 154,69 156,63 C157,59 155,56 155,53 C155,49 157,46 160,46 Z" fill="#FFFFFF" stroke="#560b17" stroke-width="1.2" />
+              <rect x="156" y="57" width="8" height="2" fill="#560b17" />
+              <rect x="155.5" y="60.5" width="9" height="1.8" fill="#560b17" />
+            </g>
+
+            <!-- White Bowling Ball with 3 Finger Holes -->
+            <g class="bowling-ball-group">
+              <circle cx="96" cy="82" r="21" fill="#FFFFFF" stroke="#560b17" stroke-width="2" />
+              <circle cx="91" cy="73" r="2.4" fill="#560b17" />
+              <circle cx="99" cy="72" r="2.4" fill="#560b17" />
+              <circle cx="96" cy="80" r="2.6" fill="#560b17" />
+              <path d="M82,82 A14,14 0 0,1 89,69" fill="none" stroke="#560b17" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Staggered Kinetic Invitation Copy -->
+        <div class="invite-copy-block">
+          <p class="invite-subhead kinetic-line delay-1">
+            join us for a very special<br>
+            night to celebrate
+          </p>
+
+          <h2 class="invite-name-kent kinetic-line delay-2">Kent</h2>
+
+          <p class="invite-turning kinetic-line delay-3">
+            turning eighteen!
+          </p>
+
+          <hr class="dotted-divider kinetic-line delay-4" />
+
+          <div class="invite-details kinetic-line delay-5" id="venueDetailsBtn" title="Tap to copy venue address">
+            <strong>Sunday | december 20</strong><br>
+            20:00 PM at bowling lecce - surbo<br>
+            Ss613 (km 32) 73010 lecce
+          </div>
+
+          <hr class="dotted-divider kinetic-line delay-6" />
+
+          <p class="invite-tagline kinetic-line delay-6">
+            Eighteen years in the making. Let’s celebrate with strikes, spares, and memories that last forever!
+          </p>
+
+          <div class="invite-rsvp kinetic-line delay-7" id="rsvpBtn">
+            Conferma entro il 17 dicembre
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discreet Stage Indicators & Replay Envelope Button -->
+    <div class="bottom-controls">
+      <div class="stage-dots" aria-label="Invitation stages">
+        <button type="button" class="stage-dot active" data-target="1" aria-label="Stage 1: Closed Envelope"></button>
+        <button type="button" class="stage-dot" data-target="2" aria-label="Stage 2: Kent Envelope Reveal"></button>
+        <button type="button" class="stage-dot" data-target="3" aria-label="Stage 3: Party Details"></button>
+      </div>
+
+      <button type="button" class="replay-btn" id="replayBtn" aria-label="Replay envelope from start">
+        <span>↺ Replay Envelope</span>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Kent's 18th Birthday Interactive 3-Stage Invitation Controller
+     */
+    (function () {
+      const appShell = document.getElementById('appShell');
+      const stages = {
+        1: document.getElementById('stage-1'),
+        2: document.getElementById('stage-2'),
+        3: document.getElementById('stage-3')
+      };
+      const stageDots = document.querySelectorAll('.stage-dot');
+      const replayBtn = document.getElementById('replayBtn');
+      const toastBanner = document.getElementById('toastBanner');
+
+      // Interactive elements
+      const closedEnvelope = document.getElementById('closedEnvelope');
+      const stage1Prompt = document.getElementById('stage1Prompt');
+      const velvetRibbonBtn = document.getElementById('velvetRibbonBtn');
+      const kentPhotoTrigger = document.getElementById('kentPhotoTrigger');
+      const stage2Prompt = document.getElementById('stage2Prompt');
+      const bowlingGraphic = document.getElementById('bowlingGraphic');
+      const venueDetailsBtn = document.getElementById('venueDetailsBtn');
+      const rsvpBtn = document.getElementById('rsvpBtn');
+
+      let currentStage = 1;
+      let isTransitioning = false;
+      let toastTimeout = null;
+
+      /**
+       * Ambient Floating Gold Dust Particle System
+       */
+      const dustCanvas = document.getElementById('dust-canvas');
+      const ctx = dustCanvas.getContext('2d');
+      let dustParticles = [];
+
+      function resizeDustCanvas() {
+        dustCanvas.width = window.innerWidth;
+        dustCanvas.height = window.innerHeight;
+      }
+
+      function initDustParticles() {
+        resizeDustCanvas();
+        const count = Math.min(48, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+        dustParticles = Array.from({ length: count }, () => ({
+          x: Math.random() * dustCanvas.width,
+          y: Math.random() * dustCanvas.height,
+          r: Math.random() * 2.2 + 0.7,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -(Math.random() * 0.35 + 0.12),
+          alpha: Math.random() * 0.55 + 0.2,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function animateDust() {
+        ctx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+        dustParticles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += 0.025;
+
+          if (p.y < -10) {
+            p.y = dustCanvas.height + 10;
+            p.x = Math.random() * dustCanvas.width;
+          }
+          if (p.x < -10) p.x = dustCanvas.width + 10;
+          if (p.x > dustCanvas.width + 10) p.x = -10;
+
+          const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 175, 55, ${twinkle.toFixed(3)})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animateDust);
+      }
+
+      window.addEventListener('resize', resizeDustCanvas);
+      initDustParticles();
+      animateDust();
+
+      /**
+       * Show a brief non-intrusive toast message
+       */
+      function showToast(message) {
+        toastBanner.textContent = message;
+        toastBanner.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.remove('show');
+        }, 2500);
+      }
+
+      /**
+       * Create golden/white celebratory sparkles at (clientX, clientY) relative to appShell
+       */
+      function spawnSparkles(clientX, clientY, count = 20, palette = ['#F6E2A6', '#D4AF37', '#FFFFFF']) {
+        const rect = appShell.getBoundingClientRect();
+        const originX = clientX ? clientX - rect.left : rect.width / 2;
+        const originY = clientY ? clientY - rect.top : rect.height / 2;
+
+        for (let i = 0; i < count; i++) {
+          const spark = document.createElement('span');
+          spark.className = 'sparkle-particle';
+
+          const size = Math.random() * 6 + 3;
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const distance = 36 + Math.random() * 80;
+          const tx = Math.cos(angle) * distance + 'px';
+          const ty = Math.sin(angle) * distance + 'px';
+
+          spark.style.width = `${size}px`;
+          spark.style.height = `${size}px`;
+          spark.style.left = `${originX}px`;
+          spark.style.top = `${originY}px`;
+          spark.style.backgroundColor = palette[i % palette.length];
+          spark.style.boxShadow = `0 0 8px ${palette[i % palette.length]}`;
+          spark.style.setProperty('--tx', tx);
+          spark.style.setProperty('--ty', ty);
+
+          appShell.appendChild(spark);
+          setTimeout(() => spark.remove(), 920);
+        }
+      }
+
+      /**
+       * Switch active stage cleanly and update UI indicators
+       */
+      function goToStage(targetStage) {
+        if (targetStage === currentStage && !isTransitioning) return;
+
+        closedEnvelope.classList.remove('opening');
+        velvetRibbonBtn.classList.remove('unlocking');
+
+        Object.keys(stages).forEach((key) => {
+          const num = Number(key);
+          if (num === targetStage) {
+            stages[num].classList.add('active');
+          } else {
+            stages[num].classList.remove('active');
+          }
+        });
+
+        stageDots.forEach((dot) => {
+          dot.classList.toggle('active', Number(dot.dataset.target) === targetStage);
+        });
+
+        appShell.classList.toggle('on-stage-3', targetStage === 3);
+        replayBtn.classList.toggle('visible', targetStage > 1);
+
+        currentStage = targetStage;
+        isTransitioning = false;
+
+        if (targetStage === 2) {
+          setTimeout(() => {
+            const rect = appShell.getBoundingClientRect();
+            spawnSparkles(rect.left + rect.width * 0.3, rect.top + rect.height * 0.34, 12);
+            spawnSparkles(rect.left + rect.width * 0.7, rect.top + rect.height * 0.32, 12);
+          }, 420);
+        }
+      }
+
+      /**
+       * Stage 1 -> Stage 2: Wax seal dissolves, top flap lifts open
+       */
+      function handleOpenEnvelope(event) {
+        if (isTransitioning || currentStage !== 1) return;
+        isTransitioning = true;
+
+        const pt = event && event.clientX ? event : null;
+        spawnSparkles(pt?.clientX, pt?.clientY, 24);
+        closedEnvelope.classList.add('opening');
+
+        setTimeout(() => {
+          goToStage(2);
+        }, 620);
+      }
+
+      /**
+       * Stage 2 -> Stage 3: Velvet ribbon bow unties with golden burst, fading into Stage 3
+       */
+      function handleUnlockRibbon(event) {
+        if (isTransitioning || currentStage !== 2) return;
+        isTransitioning = true;
+
+        const pt = event && event.clientX ? event : null;
+        spawnSparkles(pt?.clientX, pt?.clientY, 28, ['#F6E2A6', '#FFFFFF', '#D4AF37']);
+        velvetRibbonBtn.classList.add('unlocking');
+
+        setTimeout(() => {
+          goToStage(3);
+        }, 560);
+      }
+
+      // Event Listeners: Stage 1
+      closedEnvelope.addEventListener('click', handleOpenEnvelope);
+      stage1Prompt.addEventListener('click', handleOpenEnvelope);
+      closedEnvelope.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleOpenEnvelope();
+        }
+      });
+
+      // Event Listeners: Stage 2 (Ribbon or Ken cutout)
+      velvetRibbonBtn.addEventListener('click', handleUnlockRibbon);
+      kentPhotoTrigger.addEventListener('click', handleUnlockRibbon);
+      stage2Prompt.addEventListener('click', handleUnlockRibbon);
+
+      // Event Listeners: Stage 3 Interactive Details
+      bowlingGraphic.addEventListener('click', (e) => {
+        spawnSparkles(e.clientX, e.clientY, 22, ['#FFFFFF', '#F6E2A6']);
+        showToast('STRIKE! LET’S CELEBRATE KENT’S 18TH!');
+      });
+
+      venueDetailsBtn.addEventListener('click', () => {
+        const addressText = 'Bowling Lecce - Surbo, SS613 (km 32) 73010 Lecce — Sunday, December 20 at 20:00 PM';
+        const tempInput = document.createElement('textarea');
+        tempInput.value = addressText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Address copied!');
+        } catch (err) {
+          showToast('Bowling Lecce - Surbo • Dec 20, 20:00 PM');
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      rsvpBtn.addEventListener('click', (e) => {
+        spawnSparkles(e.clientX, e.clientY, 18, ['#FFFFFF', '#F6E2A6']);
+        showToast('Conferma entro il 17 dicembre • Ci vediamo lì!');
+      });
+
+      // Bottom Navigation Dots & Replay
+      stageDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          goToStage(Number(dot.dataset.target));
+        });
+      });
+
+      replayBtn.addEventListener('click', () => {
+        goToStage(1);
+      });
+    })();
+  </script>
+</body>
+</html>
